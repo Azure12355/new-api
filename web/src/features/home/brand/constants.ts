@@ -54,3 +54,13 @@ export const CLIENTS: Array<{ name: string; kind: string }> = [
   { name: 'Dify', kind: 'APP' },
   { name: 'n8n', kind: 'APP' },
 ]
+
+/** Model Hub Store catalog groups; `name` and `items` are i18n keys. */
+export const STORE_CATEGORIES: Array<{ name: string; items: string }> = [
+  { name: 'Claude', items: 'Pro / Max accounts, official top-ups' },
+  { name: 'ChatGPT', items: 'Plus / Pro top-ups, Codex credits' },
+  { name: 'Gemini', items: 'Student verification, Pro / Ultra' },
+  { name: 'Grok', items: 'Grok · X · Cursor bundles' },
+  { name: 'Media & Office', items: 'YouTube, Office 365, Canva, CapCut' },
+  { name: 'More AI tools', items: 'Kling, HeyGen and more' },
+]

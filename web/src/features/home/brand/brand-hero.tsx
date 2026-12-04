@@ -21,9 +21,9 @@ import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
 import { Button } from '@/components/ui/button'
+import { STORE_CREDIT_URL, useStoreOffer } from '@/lib/model-hub-store'
 
 import { BRAND_BASE_URL } from './constants'
-import { useTopUpRate } from './home-seo'
 import { StickerHeadline } from './sticker-headline'
 
 interface BrandHeroProps {
@@ -33,7 +33,7 @@ interface BrandHeroProps {
 
 export function BrandHero(props: BrandHeroProps) {
   const { t } = useTranslation()
-  const rate = useTopUpRate()
+  const offer = useStoreOffer()
   // H1 carries the primary keyword; the sticker line carries the brand promise
 
   return (
@@ -46,14 +46,26 @@ export function BrandHero(props: BrandHeroProps) {
           </span>
           <span>OpenAI + Anthropic</span>
         </div>
-        <span className='mh-tag mh-stage mh-d1'>
-          <i />
-          <span>
-            {t('{{count}} models live · free credits on sign-up', {
-              count: props.modelCount,
-            })}
+        <div className='mh-tags mh-stage mh-d1'>
+          <span className='mh-tag'>
+            <i />
+            <span>
+              {t('{{count}} models live · free credits on sign-up', {
+                count: props.modelCount,
+              })}
+            </span>
           </span>
-        </span>
+          <a
+            className='mh-tag mh-tag-store'
+            href={STORE_CREDIT_URL}
+            target='_blank'
+            rel='noopener'
+          >
+            <b>¥1 = $1</b>
+            <span>{t('Buy API credit in Model Hub Store')}</span>
+            <span aria-hidden>→</span>
+          </a>
+        </div>
 
         <div className='mh-hero-grid'>
           <div className='mh-stage mh-d1'>
@@ -120,8 +132,8 @@ export function BrandHero(props: BrandHeroProps) {
             <h3>{t('Pay only for the tokens you use')}</h3>
             <p>
               {t(
-                "Billed per token, with every model's price listed publicly. Top-ups convert at ¥{{rate}} per $1 of credit.",
-                { rate }
+                "Billed per token, with every model's price listed publicly. Buy credit in Model Hub Store at ¥1 per $1, instead of ¥{{rate}} per $1 when topping up here.",
+                { rate: offer.rate }
               )}
             </p>
             <code>tokens × price / model</code>

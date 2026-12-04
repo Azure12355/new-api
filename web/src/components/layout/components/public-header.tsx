@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Dialog } from '@/components/dialog'
 import { LanguageSwitcher } from '@/components/language-switcher'
+import { StoreEntry } from '@/components/model-hub-store/store-entry'
 import { NotificationPopover } from '@/components/notification-popover'
 import { PixelWordmark } from '@/components/pixel-wordmark'
 import { ProfileDropdown } from '@/components/profile-dropdown'
@@ -31,6 +32,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useNotifications } from '@/hooks/use-notifications'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { useTopNavLinks } from '@/hooks/use-top-nav-links'
+import { STORE_URL } from '@/lib/model-hub-store'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/auth-store'
 
@@ -284,6 +286,8 @@ export function PublicHeader(props: PublicHeaderProps) {
                 )
               })}
 
+              <StoreEntry className='ms-2' />
+
               {(showLanguageSwitcher ||
                 showThemeSwitch ||
                 showNotifications) && (
@@ -315,6 +319,7 @@ export function PublicHeader(props: PublicHeaderProps) {
 
             {/* Mobile: compact actions + hamburger */}
             <div className='flex shrink-0 items-center gap-2 lg:hidden'>
+              <StoreEntry compact />
               {showThemeSwitch && <ThemeSwitch />}
               {showAuthButtons && !loading && isAuthenticated && (
                 <ProfileDropdown />
@@ -407,6 +412,35 @@ export function PublicHeader(props: PublicHeaderProps) {
                 </Link>
               )
             })}
+            <a
+              href={STORE_URL}
+              target='_blank'
+              rel='noopener'
+              onClick={() => setMobileOpen(false)}
+              className={cn(
+                'border-primary/40 bg-primary/10 mt-3 flex items-center justify-between gap-3 rounded-lg border px-4 py-3 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                mobileOpen
+                  ? 'translate-y-0 opacity-100'
+                  : 'translate-y-4 opacity-0'
+              )}
+              style={{
+                transitionDelay: mobileOpen
+                  ? `${100 + links.length * 50}ms`
+                  : '0ms',
+              }}
+            >
+              <span className='min-w-0'>
+                <span className='block text-base font-semibold tracking-tight'>
+                  {t('Model Hub Store')}
+                </span>
+                <span className='text-muted-foreground block text-[13px]'>
+                  {t('API credit at ¥1 per $1, plus AI accounts')}
+                </span>
+              </span>
+              <span className='bg-primary text-primary-foreground shrink-0 rounded-md px-2 py-0.5 font-mono text-xs font-bold'>
+                ¥1=$1
+              </span>
+            </a>
           </nav>
 
           <div

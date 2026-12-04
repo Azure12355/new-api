@@ -20,6 +20,7 @@ import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useStatus } from '@/hooks/use-status'
+import { STORE_URL, useStoreOffer } from '@/lib/model-hub-store'
 
 import { BRAND_BASE_URL } from './constants'
 
@@ -27,9 +28,7 @@ export type HomeFaqItem = { question: string; answer: string }
 
 /** Top-up rate (CNY per $1 of credit) from /api/status, falling back to the configured 7.3. */
 export function useTopUpRate(): number {
-  const { status } = useStatus()
-  const price = status?.price
-  return typeof price === 'number' && price > 0 ? price : 7.3
+  return useStoreOffer().rate
 }
 
 /**
@@ -54,8 +53,15 @@ export function useHomeFaq(): HomeFaqItem[] {
       {
         question: t('How much does it cost?'),
         answer: t(
-          'You pay per token, only for what you use. Input and output prices for every model are listed on the model square, and top-ups convert at ¥{{rate}} per $1 of credit.',
+          'You pay per token, only for what you use. Input and output prices for every model are listed on the model square. Credit bought in Model Hub Store costs ¥1 per $1; topping up on this site converts at ¥{{rate}} per $1.',
           { rate }
+        ),
+      },
+      {
+        question: t('Where is the cheapest place to buy credit?'),
+        answer: t(
+          'Model Hub Store ({{store}}). Buy a credit code there and pay ¥1 for every $1 of credit, from ¥5. The code is delivered right after payment; redeem it on the Wallet page in the console. The store also sells ready-made accounts and memberships for Claude, ChatGPT, Gemini and Grok.',
+          { store: STORE_URL.replace('https://', '') }
         ),
       },
       {

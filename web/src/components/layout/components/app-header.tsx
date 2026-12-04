@@ -18,6 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { ConfigDrawer } from '@/components/config-drawer'
 import { LanguageSwitcher } from '@/components/language-switcher'
+import { StoreEntry } from '@/components/model-hub-store/store-entry'
 import { NotificationPopover } from '@/components/notification-popover'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
@@ -127,6 +128,8 @@ export function AppHeader({
               <TopNav links={links} />
             </div>
           )}
+          <StoreEntry className='hidden md:inline-flex' />
+          <StoreEntry compact className='md:hidden' />
           {showSearch && (
             <Search className='w-8 flex-none [&>span]:hidden sm:[&>span]:inline' />
           )}

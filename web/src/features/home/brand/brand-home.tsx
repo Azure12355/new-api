@@ -23,6 +23,7 @@ import { useTranslation } from 'react-i18next'
 import { AnimateInView } from '@/components/animate-in-view'
 import { Button } from '@/components/ui/button'
 import { usePricingData } from '@/features/pricing/hooks/use-pricing-data'
+import { STORE_CREDIT_URL } from '@/lib/model-hub-store'
 
 import { BrandHero } from './brand-hero'
 import { CLIENTS, FALLBACK_MODELS } from './constants'
@@ -31,6 +32,7 @@ import { useHomeFaq, useHomeSeo } from './home-seo'
 import { ModelsSection } from './models-section'
 import { PixelSky } from './pixel-sky'
 import { Quickstart } from './quickstart'
+import { StoreSection } from './store-section'
 import { SwitchDemo } from './switch-demo'
 
 interface BrandHomeProps {
@@ -89,6 +91,7 @@ export function BrandHome(props: BrandHomeProps) {
       <main className={ready ? 'mh-page mh-ready' : 'mh-page'}>
         <BrandHero isAuthenticated={props.isAuthenticated} modelCount={total} />
         <ModelsSection models={featured} total={total} />
+        <StoreSection />
         <SwitchDemo />
         <Quickstart />
 
@@ -130,7 +133,7 @@ export function BrandHome(props: BrandHomeProps) {
             </h2>
             <p className='mh-lede'>
               {t(
-                'Sign up to get free credits and an API key. Top up when you need more, and pay only for what you use.'
+                'Sign up to get free credits and an API key. When you need more, buy credit in Model Hub Store at ¥1 per $1, and pay only for what you use.'
               )}
             </p>
             <div className='mh-row'>
@@ -141,6 +144,16 @@ export function BrandHome(props: BrandHomeProps) {
                 }
               >
                 {props.isAuthenticated ? t('Create a key') : t('Sign up free')}
+                <span className='mh-ar'>→</span>
+              </Button>
+              <Button
+                variant='outline'
+                className='mh-btn mh-ghost mh-store-btn'
+                render={
+                  <a href={STORE_CREDIT_URL} target='_blank' rel='noopener' />
+                }
+              >
+                {t('Buy API credit')} · ¥1=$1
                 <span className='mh-ar'>→</span>
               </Button>
               <Button
